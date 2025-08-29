@@ -1,0 +1,36 @@
+@extends('backend.layout.app-master')
+
+@section('content')
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="col">
+                    <h4 class="card-title">Status</h4>
+                </div>
+                <div class="col-auto">
+                    @can('master_status_show')
+                    <a href="{{ route('master.status.index') }}" class="btn btn-danger btn-xs mdi mdi-arrow-left"> Back</a>
+                    @endcan
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table header-border table-responsive-sm">
+                        <tbody>
+                            <tr>
+                                <th style="width: 30%;" class="text-dark">Status</th>
+                                <td style="width: 70%;">{{ $data['ticket']->status }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+
+@section('script')
+@parent
+@endsection

@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ICTCategory extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'created_by',
+    ];
+
+    public function ict_subcategory()
+    {
+        return $this->hasMany(ICTSubcategory::class);
+    }
+
+    protected $table = 'ict_category';
+}
